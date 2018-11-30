@@ -154,6 +154,8 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 **Url**: Post /v1/visitors 
 
+**Header**: Authorization: Bearer {token}
+
 **Body**: 
 ```json
 {
