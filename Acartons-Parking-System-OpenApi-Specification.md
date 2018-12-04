@@ -161,7 +161,8 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 {
    "name": "访客",
    "tel": "13100000000",
-   "notes": "http://domain/carEntry" ,
+   "notes": "hi" ,
+   "license": "车牌号",
    "startTime": "2018-07-01T00:00:00+08:00",
    "endTime": "2018-07-01T00:00:00+08:00"
 }
@@ -176,5 +177,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | name | 必填，访客名称 | string|
 | tel | 联系电话 | string |
 | notes | 备注 | string |
+| license | 车牌号| string |
 | startTime | 必填，开始时间 | date |
 | endTime | 必填，结束时间 | date |
