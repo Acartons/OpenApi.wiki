@@ -48,7 +48,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | 名称 | 描述 | 类型 |
 | ----------- | ----------- | ----------|
 | accessToken | 访问token | string |
-| expiryMiniutes | 过期时间（分钟）| int |
+| expiryMiniutes | 过期时间（分钟，永不过期则为0）| int |
 
 ## 车辆出入推送设置
 
@@ -100,7 +100,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | license | 车牌号 | string |
 | laneId | 车道id | int |
 | laneName | 车道名称 | date |
-| isInterim | 是否时临时车 | bool |
+| isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他， 1-白， 2-黑， 3-红， 4-蓝， 5-黄， 6-灰， 7-绿 | int |
 | entryTime | 入场时间 | date |
 | panoramaPictureUrl | 全景图url | string |
@@ -139,7 +139,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | license | 车牌号 | string |
 | laneId | 车道id | int |
 | laneName | 车道名称 | date |
-| isInterim | 是否时临时车 | bool |
+| isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他，1-白，2-黑，3-红，4-蓝，5-黄，6-灰，7-绿 | int |
 | exitTime | 出场时间 | date |
 | panoramaPictureUrl | 全景图url | string |
