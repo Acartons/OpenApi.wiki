@@ -15,7 +15,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 每个Api接口采用application/json的方式接收和返回内容，如调用成功，将返回状态码200及相应内容；如调用失败，将返回如下内容：
  
-- 授权失败： 403 Forbidden
+- 授权失败： 401 Unauthorized
 - 发生错误： 400 BadRequest  ```{"errorCode": 0, "message": "参数不正确"}```
 
 关于`时间类型`，json中返回的时间类型都表达为ISO8601标准，接收参数实例也表达为ISO8601标准，但实际上普通的时间表达方式都可以正确识别，如`yyyy-MM-dd HH:mm:ss`
