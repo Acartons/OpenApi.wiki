@@ -20,6 +20,10 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 关于`时间类型`，json中返回的时间类型都表达为ISO8601标准，接收参数实例也表达为ISO8601标准，但实际上普通的时间表达方式都可以正确识别，如`yyyy-MM-dd HH:mm:ss`
 
+# 推送验签说明
+
+数据推送时将提供签名验证，签名的生成算法为SHA256 HMAC，签名密钥可以在系统`车场设置`或者`推送设置api`中变更，签名文本为推送的HttpBody中的原始字符串。签名生成后，将附带在Http头信息`X-Park-Signature`中，例如 "X-Park-Signature:3364ad93c083dc76d7976b875912442615cc6f7e3ce727b2316173800ca32b3a"。 **假如签名密钥为空，则不提供签名头信息。**
+
 # 接口定义
 
 ## 获取access_token
@@ -59,7 +63,8 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 {
    "enable": true,
    "entryEventPushUrl": "http://domain/carEntry" ,
-   "exitEventPushUrl": "http://domain/carExit"
+   "exitEventPushUrl": "http://domain/carExit",
+   "signatureSecret": "xxxx",
 }
 ```
 
@@ -72,23 +77,30 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | enable | 是否启用 | bool |
 | entryEventPushUrl | 入场事件推送地址 | string |
 | exitEventPushUrl | 出场事件推送地址 | string |
+| signatureSecret | 签名密钥 | string |
 
 ## 车辆入场推送
 
 系统将向配置的地址发送Post请求
 
+**Header**: X-Park-Signature: {signature} 
+
 **Body**:
 ```
 {
-  "id": 0,
-  "license": "苏D00000"
-  "laneId": 1
-  "laneName": "南门",
-  "isInterim": true,
-  "color": 0,
-  "entryTime": "2018-11-30T05:29:02.220Z",
-  "panoramaPictureUrl": "string",
-  "licensePictureUrl": "string",
+  "appId": "",
+  "eventType": "vehicle.entry",
+  "resource": {
+    "id": 0,
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+  }
 }
 ```
 
@@ -96,6 +108,8 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 | 名称 | 描述 | 类型 |
 | ----------- | ----------- | ----------|
+| appId | 停车场标识 | string |
+| eventType | 推送事件名称 | string |
 | id | 记录id | int |
 | license | 车牌号 | string |
 | laneId | 车道id | int |
@@ -114,20 +128,24 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 **Body**:
 ```
 {
-  "id": 0,
-  "license": "苏D00000"
-  "laneId": 1
-  "laneName": "南门",
-  "isInterim": true,
-  "color": 0,
-  "exitTime": "2018-11-30T05:29:02.220Z",
-  "panoramaPictureUrl": "string",
-  "licensePictureUrl": "string",
-  "entryId": 1,
-  "entryTime": "2018-11-30T05:29:02.220Z",
-  "shouldPay": 0,
-  "actualPay": 0,
-  "payType": 1
+  "appId": "",
+  "eventType": "vehicle.exit",
+  "resource": {
+    "id": 0,
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "exitTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+    "entryId": 1,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "shouldPay": 0,
+    "actualPay": 0,
+    "payType": 1
+  }
 }
 ```
 
@@ -135,6 +153,8 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 | 名称 | 描述 | 类型 |
 | ----------- | ----------- | ----------|
+| appId | 停车场标识 | string |
+| eventType | 推送事件名称 | string |
 | id | 记录id | int |
 | license | 车牌号 | string |
 | laneId | 车道id | int |
@@ -149,6 +169,32 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | shouldPay | 应付金额 | double |
 | actualPay | 实付金额 | double |
 | payType | 支付方式。0-现金，1-支付宝，2-微信，3-银联，4-其他 | int |
+
+## 停车场结构信息变更事件
+
+停车场结构信息发生变动时将向配置的地址发送post请求。事件内容包括停车场信息修改，停车区域信息增、删、改，车道信息增、删、改。
+考虑到实际需求与开发时间，目前资源数据仅包含id与name，如果需要更多字段可以沟通继续添加。需要注意的是，将来字段增加后，不同资源(resource)的字段也会不同。
+
+**Body**:
+```json
+{
+  "appId": "",
+  "eventType": "", // park.update, parkArea.created, parkArea.updated, parkArea.deleted, lane.created, lane.updated, lane.deleted
+  "resource": {
+    "id": 0,
+    "name": "park1"
+  }
+}
+```
+
+**字段说明**
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| appId | 停车场标识 | string |
+| eventType | 推送事件名称(park.updated, parkArea.created, parkArea.updated, parkArea.deleted, lane.created, lane.updated, lane.deleted) | string |
+| id | 记录id | int |
+| name | 名称 | string |
 
 ## 添加临时访客
 
@@ -178,5 +224,91 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | tel | 联系电话 | string |
 | notes | 备注 | string |
 | license | 车牌号| string |
-| startTime | 必填，开始时间 | date |
-| endTime | 必填，结束时间 | date |
+| startTime | 必填，开始时间 | datetime |
+| endTime | 必填，结束时间 | datetime |
+
+## 停车场结构信息查询
+
+**url**: v1/park
+
+**Header**:  Authorization: Bearer {token}
+
+**Body**:
+```json
+{
+   "id": 0,
+   "name": "park",
+   "parkAreas": [{
+     "id": 0,
+     "name": "parkArea"
+   }],
+   "lanes":[{
+     "id": 0,
+     "name": "lane"
+   }]
+}
+```
+
+**返回内容**： 200 Ok
+
+**字段说明**： 
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| id | 车场id | int |
+| name | 车场名称 | string |
+| parkAreas | 停车区域列表 | string |
+| lanes | 车道列表 | string |
+
+
+## 出入记录查询
+
+**url**: v1/traffic
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| laneId | 车道id，默认为空 | int |
+| license | 车牌号，默认为空 | string |
+| isInterim | 是否是临时车，默认为空 | bool |
+| includeEntry | 是否包含入场记录,默认为true | true |
+| includeExit | 是否包含出场记录,默认为true | string |
+| startTime | 开始时间,默认为空 | datatime |
+| endTime | 结束时间,默认为空 | datetime |
+
+**返回内容**： 200 Ok
+
+**Body**:
+```json
+{
+  "entries": [{
+    "id": 0,
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+  }],
+  "exits": [{
+    "id": 0,
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "exitTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+    "entryId": 1,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "shouldPay": 0,
+    "actualPay": 0,
+    "payType": 1
+  }]
+}
+```
