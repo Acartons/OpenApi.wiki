@@ -115,10 +115,10 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | id | 记录id | int |
 | license | 车牌号 | string |
 | laneId | 车道id | int |
-| laneName | 车道名称 | date |
+| laneName | 车道名称 | string |
 | isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他， 1-白， 2-黑， 3-红， 4-蓝， 5-黄， 6-灰， 7-绿 | int |
-| entryTime | 入场时间 | date |
+| entryTime | 入场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
 
@@ -160,14 +160,14 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | id | 记录id | int |
 | license | 车牌号 | string |
 | laneId | 车道id | int |
-| laneName | 车道名称 | date |
+| laneName | 车道名称 | string |
 | isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他，1-白，2-黑，3-红，4-蓝，5-黄，6-灰，7-绿 | int |
-| exitTime | 出场时间 | date |
+| exitTime | 出场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
 | entryId | 入场记录id，没有则为0 | int |
-| entryTime | 日常时间，没有则空 | date |
+| entryTime | 日常时间，没有则空 | datetime |
 | shouldPay | 应付金额 | double |
 | actualPay | 实付金额 | double |
 | payType | 支付方式。0-现金，1-支付宝，2-微信，3-银联，4-其他 | int |
