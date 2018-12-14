@@ -181,7 +181,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 ```json
 {
   "appId": "",
-  "eventType": "", // park.update, parkArea.created, parkArea.updated, parkArea.deleted, lane.created, lane.updated, lane.deleted
+  "eventType": "",
   "resource": {
     "id": 0,
     "name": "park1"
