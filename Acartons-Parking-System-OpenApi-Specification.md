@@ -64,6 +64,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
    "enable": true,
    "entryEventPushUrl": "http://domain/carEntry" ,
    "exitEventPushUrl": "http://domain/carExit",
+   "parkChangeEventPushUrl": "http://domain/parkChange",
    "signatureSecret": "xxxx",
 }
 ```
@@ -77,6 +78,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | enable | 是否启用 | bool |
 | entryEventPushUrl | 入场事件推送地址 | string |
 | exitEventPushUrl | 出场事件推送地址 | string |
+| parkChangeEventPushUrl | 车场结构变更推送地址 | string |
 | signatureSecret | 签名密钥 | string |
 
 ## 车辆入场推送
