@@ -276,10 +276,10 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | laneId | 车道id，默认为空 | int |
 | license | 车牌号，默认为空 | string |
 | isInterim | 是否是临时车，默认为空 | bool |
-| includeEntry | 是否包含入场记录,默认为true | true |
-| includeExit | 是否包含出场记录,默认为true | string |
-| startTime | 开始时间,默认为空 | datatime |
-| endTime | 结束时间,默认为空 | datetime |
+| includeEntry | 是否包含入场记录，默认为true | bool |
+| includeExit | 是否包含出场记录，默认为true | string |
+| startTime | 开始时间，默认为空 | datatime |
+| endTime | 结束时间，默认为空 | datetime |
 
 **返回内容**： 200 Ok
 
