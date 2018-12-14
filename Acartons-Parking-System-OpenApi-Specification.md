@@ -181,7 +181,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 ```json
 {
   "appId": "",
-  "eventType": "",
+  "eventType": "", // park.update, parkArea.created, parkArea.updated, parkArea.deleted, lane.created, lane.updated, lane.deleted
   "resource": {
     "id": 0,
     "name": "park1"
@@ -231,7 +231,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 ## 停车场结构信息查询
 
-**url**: v1/park
+**url**: Get v1/park
 
 **Header**:  Authorization: Bearer {token}
 
@@ -264,7 +264,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 
 ## 出入记录查询
 
-**url**: v1/traffic
+**url**: Get v1/traffic
 
 **Header**: Authorization: Bearer {token}
 
