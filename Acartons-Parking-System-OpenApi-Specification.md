@@ -316,3 +316,17 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
   }]
 }
 ```
+
+## 远程开闸
+
+**url**: Get v1/openGate
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| laneId | 车道id | int |
+
+**返回内容**： 200 Ok
