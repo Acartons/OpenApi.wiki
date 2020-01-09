@@ -103,9 +103,12 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "laneName": "南门",
     "isInterim": true,
     "color": 0,
+    "licenseColor": 0,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
     "licensePictureUrl": "string",
+    "panoramaPictureId": 1,
+    "licensePictureId": 2
   }
 }
 ```
@@ -122,10 +125,12 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | laneName | 车道名称 | string |
 | isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他， 1-白， 2-黑， 3-红， 4-蓝， 5-黄， 6-灰， 7-绿 | int |
+| licenseColor | 车牌颜色。0-蓝， 1-黄， 2-白， 3-黑， 4-其他， 5-绿， 6-黄绿 | int |
 | entryTime | 入场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
-
+| panoramaPictureId | 全景图id | string |
+| licensePictureId | 车牌图id | string |
 
 ## 车辆出场推送
 
@@ -143,9 +148,12 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "laneName": "南门",
     "isInterim": true,
     "color": 0,
+    "licenseColor": 0,
     "exitTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
     "licensePictureUrl": "string",
+    "panoramaPictureId": 1,
+    "licensePictureId": 2
     "entryId": 1,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "shouldPay": 0,
@@ -167,9 +175,113 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | laneName | 车道名称 | string |
 | isInterim | 是否是临时车 | bool |
 | color | 车身颜色。0-其他，1-白，2-黑，3-红，4-蓝，5-黄，6-灰，7-绿 | int |
+| licenseColor | 车牌颜色。0-蓝， 1-黄， 2-白， 3-黑， 4-其他， 5-绿， 6-黄绿 | int |
 | exitTime | 出场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
+| panoramaPictureId | 全景图id | string |
+| licensePictureId | 车牌图id | string |
+| entryId | 入场记录id，没有则为0 | int |
+| entryTime | 日常时间，没有则空 | datetime |
+| shouldPay | 应付金额 | double |
+| actualPay | 实付金额 | double |
+| payType | 支付方式。0-现金，1-支付宝，2-微信，3-银联，4-其他 | int |
+
+## 车辆待入场推送
+
+系统将向配置的地址发送Post请求，仅在`确认开闸`或`不开闸`时推送
+
+**Header**: X-Park-Signature: {signature} 
+
+**Body**:
+```
+{
+  "appId": "",
+  "eventType": "vehicle.entryBefore",
+  "resource": {
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "licenseColor": 0,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+    "panoramaPictureId": 1,
+    "licensePictureId": 2
+  }
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| appId | 停车场标识 | string |
+| eventType | 推送事件名称 | string |
+| id | 记录id | int |
+| license | 车牌号 | string |
+| laneId | 车道id | int |
+| laneName | 车道名称 | string |
+| isInterim | 是否是临时车 | bool |
+| color | 车身颜色。0-其他， 1-白， 2-黑， 3-红， 4-蓝， 5-黄， 6-灰， 7-绿 | int |
+| licenseColor | 车牌颜色。0-蓝， 1-黄， 2-白， 3-黑， 4-其他， 5-绿， 6-黄绿 | int |
+| entryTime | 入场时间 | datetime |
+| panoramaPictureUrl | 全景图url | string |
+| licensePictureUrl | 车牌图url | string |
+| panoramaPictureId | 全景图id | string |
+| licensePictureId | 车牌图id | string |
+
+
+## 车辆待出场推送
+
+系统将向配置的地址发送Post请求，仅在`确认开闸`或`不开闸`时推送
+
+**Body**:
+```
+{
+  "appId": "",
+  "eventType": "vehicle.exit",
+  "resource": {
+    "license": "苏D00000",
+    "laneId": 1,
+    "laneName": "南门",
+    "isInterim": true,
+    "color": 0,
+    "licenseColor": 0,
+    "exitTime": "2018-11-30T05:29:02.220Z",
+    "panoramaPictureUrl": "string",
+    "licensePictureUrl": "string",
+    "panoramaPictureId": 1,
+    "licensePictureId": 2
+    "entryId": 1,
+    "entryTime": "2018-11-30T05:29:02.220Z",
+    "shouldPay": 0,
+    "actualPay": 0,
+    "payType": 1
+  }
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| appId | 停车场标识 | string |
+| eventType | 推送事件名称 | string |
+| id | 记录id | int |
+| license | 车牌号 | string |
+| laneId | 车道id | int |
+| laneName | 车道名称 | string |
+| isInterim | 是否是临时车 | bool |
+| color | 车身颜色。0-其他，1-白，2-黑，3-红，4-蓝，5-黄，6-灰，7-绿 | int |
+| licenseColor | 车牌颜色。0-蓝， 1-黄， 2-白， 3-黑， 4-其他， 5-绿， 6-黄绿 | int |
+| exitTime | 出场时间 | datetime |
+| panoramaPictureUrl | 全景图url | string |
+| licensePictureUrl | 车牌图url | string |
+| panoramaPictureId | 全景图id | string |
+| licensePictureId | 车牌图id | string |
 | entryId | 入场记录id，没有则为0 | int |
 | entryTime | 日常时间，没有则空 | datetime |
 | shouldPay | 应付金额 | double |
@@ -322,8 +434,24 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 ```
 
 ## 远程开闸
+仅向相机发送开闸指令，不保存通行车辆信息
 
 **url**: Get v1/openGate
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| laneId | 车道id | int |
+
+**返回内容**： 200 Ok
+
+## 相机抓拍
+车道相机进行一次抓拍识别
+
+**url**: Get v1/snap
 
 **Header**: Authorization: Bearer {token}
 
