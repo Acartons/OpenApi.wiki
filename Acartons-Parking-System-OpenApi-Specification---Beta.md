@@ -106,9 +106,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "licenseColor": 0,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
-    "licensePictureUrl": "string",
-    "panoramaPictureId": 1,
-    "licensePictureId": 2
+    "licensePictureUrl": "string"
   }
 }
 ```
@@ -129,8 +127,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | entryTime | 入场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
-| panoramaPictureId | 全景图id | string |
-| licensePictureId | 车牌图id | string |
 
 ## 车辆出场推送
 
@@ -152,8 +148,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "exitTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
     "licensePictureUrl": "string",
-    "panoramaPictureId": 1,
-    "licensePictureId": 2
     "entryId": 1,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "shouldPay": 0,
@@ -179,8 +173,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | exitTime | 出场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
-| panoramaPictureId | 全景图id | string |
-| licensePictureId | 车牌图id | string |
 | entryId | 入场记录id，没有则为0 | int |
 | entryTime | 日常时间，没有则空 | datetime |
 | shouldPay | 应付金额 | double |
@@ -207,9 +199,7 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "licenseColor": 0,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
-    "licensePictureUrl": "string",
-    "panoramaPictureId": 1,
-    "licensePictureId": 2
+    "licensePictureUrl": "string"
   }
 }
 ```
@@ -230,9 +220,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | entryTime | 入场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
-| panoramaPictureId | 全景图id | string |
-| licensePictureId | 车牌图id | string |
-
 
 ## 车辆待出场推送
 
@@ -253,8 +240,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
     "exitTime": "2018-11-30T05:29:02.220Z",
     "panoramaPictureUrl": "string",
     "licensePictureUrl": "string",
-    "panoramaPictureId": 1,
-    "licensePictureId": 2
     "entryId": 1,
     "entryTime": "2018-11-30T05:29:02.220Z",
     "shouldPay": 0,
@@ -280,8 +265,6 @@ token将在2小时后过期，过期前需要重新获取。（内网部署时�
 | exitTime | 出场时间 | datetime |
 | panoramaPictureUrl | 全景图url | string |
 | licensePictureUrl | 车牌图url | string |
-| panoramaPictureId | 全景图id | string |
-| licensePictureId | 车牌图id | string |
 | entryId | 入场记录id，没有则为0 | int |
 | entryTime | 日常时间，没有则空 | datetime |
 | shouldPay | 应付金额 | double |
