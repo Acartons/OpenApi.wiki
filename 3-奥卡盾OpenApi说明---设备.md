@@ -54,3 +54,45 @@
 | idCard| 身份证号 | string |
 | nativePlace | 籍贯 | string |
 | notes | 备注 | string |
+
+
+## 设备信息查询
+
+**url**: Get v1/stuffs
+
+**Header**: Authorization: Bearer {token}
+
+**返回内容**： 200 Ok
+
+**Body**:
+
+```json
+ [
+    {
+      "id": 0,
+      "deviceAreaName": "string",
+      "enable": true,
+      "name": "string",
+      "notes": "string",
+      "number": 0,
+      "ip": "string"
+      "type": 0,
+      "usageType": 0,
+    }
+  ]
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| id |  | int |
+| deviceAreaName| 区域名称 | string |
+| enable | 是否启用 | bool |
+| name | 名称 | string |
+| number | 机号 | string |
+| notes | 备注 | string |
+| ip | ip | string |
+| type | 类型 | int |
+| usageType | 应用类型 | int |
+
