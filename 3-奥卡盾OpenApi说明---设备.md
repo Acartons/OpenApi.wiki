@@ -70,12 +70,12 @@
  [
     {
       "id": 0,
-      "deviceAreaName": "string",
+      "deviceAreaName": "默认区域",
       "enable": true,
-      "name": "string",
-      "notes": "string",
+      "name": "南门",
+      "notes": "备注",
       "number": 0,
-      "ip": "string"
+      "ip": "192.168.0.11",
       "type": 0,
       "usageType": 0,
     }
@@ -93,6 +93,6 @@
 | number | 机号 | string |
 | notes | 备注 | string |
 | ip | ip | string |
-| type | 类型 | int |
-| usageType | 应用类型 | int |
+| type | 类型 0-门禁控制器，1-人脸识别机，2-电梯控制器，3-消费机 | int |
+| usageType | 应用类型 0-门禁，1-考勤，2-门禁和考勤 | int |
 
