@@ -25,34 +25,32 @@
     {
       "id": 0,
       "departmentName": "人事部",
-      "pictureUrl": "照片url",
+      "pictureUrl": "http://127.0.0.1/picures/xxxx.png",
       "name": "张三",
       "number": "0000001",
       "sex": 0,
-      "address": "住址",
+      "address": "地址",
       "idCard": "320000000000",
       "phone": "15111111111",
       "nativePlace": "江苏",
-      "notes": "备注",
-      "pictureId": 0,
-      "departmentId": 0,
+      "notes": "备注"
     }
   ]
 }
 ```
 
-
 **字段说明**： 
 
 | 名称 | 描述 | 类型 |
 | ----------- | ----------- | ----------|
-| id | 是否启用 | bool |
-| departmentName| 入场事件推送地址 | string |
-| pictureUrl| 出场事件推送地址 | string |
-| number| 待入场事件推送地址 | string |
-| sex| 待出场事件推送地址 | string |
-| address| 车场结构变更推送地址 | string |
-| idCard| 签名密钥 | string |
-| idCard| 签名密钥 | string |
-| idCard| 签名密钥 | string |
-| idCard| 签名密钥 | string |
+| id |  | int |
+| departmentName | 部门名称 | string |
+| pictureUrl | 照片地址 | string |
+| name | 姓名 | string |
+| number| 工号 | string |
+| sex| 性别，0-女 1-男 | int |
+| address| 地址 | string |
+| phone| 手机号 | string |
+| idCard| 身份证号 | string |
+| nativePlace | 籍贯 | string |
+| notes | 备注 | string |
