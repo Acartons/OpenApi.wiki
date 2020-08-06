@@ -1,9 +1,9 @@
 # 访问授权
-每个停车场将为OpenApi发放`AppId`与`AppSecret`，其中:
+每个公司将为OpenApi发放`AppId`与`AppSecret`，其中:
 
-`AppId`: 表示该停车场的身份标识
+`AppId`: 表示该公司的身份标识
 
-`AppSecret`: 表示该停车场认证的密钥
+`AppSecret`: 表示该公司认证的密钥
 
 访问Api前必须通过指定接口获取认证token，得到token后，将其放入每个请求的头信息`Authorization`中，
 
