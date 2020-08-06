@@ -96,3 +96,186 @@
 | type | 类型 0-门禁控制器，1-人脸识别机，2-电梯控制器，3-消费机 | int |
 | usageType | 应用类型 0-门禁，1-考勤，2-门禁和考勤 | int |
 
+
+## 设备事件查询
+
+**url**: Get v1/deviceEvents
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| page| 页码 | int |
+| size | 每页数量 | int |
+| deviceId | 设备id，默认为空 | int |
+| eventFlag | 事件标识，默认为空 | string |
+| recordDateStart | 事件时间开始，默认为空 | string |
+| recordDateEnd | 事件时间结束，默认为空 | string |
+
+**返回内容**： 200 Ok
+
+**Body**:
+
+```json
+{
+  "total": 0,
+  "data": [
+    {
+      "id": 0,,
+      "deviceId": 0,
+      "recordTime": "2020-08-06T07:12:45.521Z",
+      "deviceAreaName": "默认区域",
+      "deviceName": "门禁机",
+      "deviceNumber": 1,
+      "deviceType": 0,
+      "doorName": "门1",
+      "doorType": 0,
+      "cardNumber": "1111111111111",
+      "eventFlag": 0,
+      "eventName": "开门"
+    }
+  ]
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| id |  | int |
+| recordTime | 事件时间 | string |
+| deviceId | 设备id | int |
+| deviceAreaName | 区域名称 | string |
+| deviceName | 设备名称 | string |
+| deviceNumber | 设备机号 | int |
+| deviceType | 设备类型 0-门禁控制器，1-人脸识别机，2-电梯控制器，3-消费机 | int |
+| doorName | 门名称 | string |
+| doorType | 门类型 0-进门，1-出门，2-无 | int |
+| cardNumber | 卡号 | string |
+| eventFlag | 事件标识 | int |
+| eventName | 事件名称 | string |
+
+
+## 考勤记录查询
+
+**url**: Get v1/attendRecords
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| page| 页码 | int |
+| size | 每页数量 | int |
+| deviceId | 设备id，默认为空 | int |
+| stuffId | 人员id，默认为空 | int |
+| recordDateStart | 事件时间开始，默认为空 | string |
+| recordDateEnd | 事件时间结束，默认为空 | string |
+
+**返回内容**： 200 Ok
+
+**Body**:
+
+```json
+{
+  "total": 0,
+  "data": [
+    {
+      "id": 0, 
+      "deviceId": 0,
+      "stuffId": 0,
+      "recordTime": "2020-08-06T08:14:39.742Z",
+      "deviceAreaName": "默认区域",
+      "deviceName": "门禁机",
+      "deviceNumber": 0,
+      "deviceType": 0,
+      "stuffName": "张三",
+      "stuffNumber": "000001",
+      "cardNumber": "10000000",
+    }
+  ]
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| id |  | int |
+| recordTime | 事件时间 | string |
+| deviceAreaName | 区域名称 | string |
+| deviceId | 设备id | int |
+| deviceName | 设备名称 | string |
+| deviceNumber | 设备机号 | int |
+| deviceType | 设备类型 0-门禁控制器，1-人脸识别机，2-电梯控制器，3-消费机 | int |
+| cardNumber | 卡号 | string |
+| stuffId| 人员id | int |
+| stuffName | 人员姓名 | string |
+| stuffNumber | 人员工号 | string |
+
+## 通行记录查询
+
+**url**: Get v1/attendRecords
+
+**Header**: Authorization: Bearer {token}
+
+**QueryStrings**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| page| 页码 | int |
+| size | 每页数量 | int |
+| deviceId | 设备id，默认为空 | int |
+| stuffId | 人员id，默认为空 | int |
+| recordDateStart | 事件时间开始，默认为空 | string |
+| recordDateEnd | 事件时间结束，默认为空 | string |
+
+**返回内容**： 200 Ok
+
+**Body**:
+
+```json
+{
+  "total": 0,
+  "data": [
+    {
+      "id": 0,
+      "stuffId": 0,
+      "recordDate": "2020-08-06T08:23:15.171Z",
+      "recordTime": "2020-08-06T08:23:15.171Z",
+      "deviceAreaName": "默认区域",
+      "deviceId": 0,
+      "deviceName": "门禁机",
+      "deviceNumber": 0,
+      "deviceType": 0,
+      "doorName": "门1",
+      "doorType": 0,
+      "stuffName": "张三",
+      "stuffNumber": "000001"
+      "cardNumber": "10000000"
+    }
+  ]
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| id |  | int |
+| recordTime | 事件时间 | string |
+| deviceAreaName | 区域名称 | string |
+| deviceId | 设备id | int |
+| deviceName | 设备名称 | string |
+| deviceNumber | 设备机号 | int |
+| deviceType | 设备类型 0-门禁控制器，1-人脸识别机，2-电梯控制器，3-消费机 | int |
+| doorName | 门名称 | string |
+| doorType | 门类型 0-进门，1-出门，2-无 | int |
+| cardNumber | 卡号 | string |
+| stuffId| 人员id | int |
+| stuffName | 人员姓名 | string |
+| stuffNumber | 人员工号 | string |
+
