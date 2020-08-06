@@ -58,7 +58,7 @@
 
 ## 设备信息查询
 
-**url**: Get v1/stuffs
+**url**: Get v1/devices
 
 **Header**: Authorization: Bearer {token}
 
