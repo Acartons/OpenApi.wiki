@@ -51,7 +51,7 @@
 | sex| 性别，0-女 1-男 | int |
 | address| 地址 | string |
 | phone| 手机号 | string |
-| idCard| 身份证号 | string |
+| idCard | 身份证号 | string |
 | nativePlace | 籍贯 | string |
 | notes | 备注 | string |
 
@@ -123,7 +123,7 @@
   "total": 0,
   "data": [
     {
-      "id": 0,,
+      "id": 0,
       "deviceId": 0,
       "recordTime": "2020-08-06T07:12:45.521Z",
       "deviceAreaName": "默认区域",
@@ -132,7 +132,7 @@
       "deviceType": 0,
       "doorName": "门1",
       "doorType": 0,
-      "cardNumber": "1111111111111",
+      "cardNumber": "100000000",
       "eventFlag": 0,
       "eventName": "开门"
     }
@@ -254,7 +254,7 @@
       "doorName": "门1",
       "doorType": 0,
       "stuffName": "张三",
-      "stuffNumber": "000001"
+      "stuffNumber": "000001",
       "cardNumber": "10000000"
     }
   ]
