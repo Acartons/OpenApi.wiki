@@ -415,7 +415,7 @@
 | ----------- | ----------- | ----------|
 | type| 车牌清理方式。0-截止日期，1-包含指定车牌 | int |
 | closingDate| 截至日期, 当type=0时选填 | datetime |
-| licenses| 指定车牌号数组，当type=1时选填 | array<string> |
+| licenses| 指定车牌号数组，当type=1时选填 | string[] |
 
 **返回内容**： 200 Ok
 
