@@ -392,6 +392,34 @@
 | fixedParkedCount | 固定车停车数量 | int |
 | interimParkedCount | 临时车停车数量 | int |
 
+## 清理场内停车记录
+
+**url**: Get v1/clearEntries
+
+**Header**: Authorization: Bearer {token}
+
+**Body**:
+```json
+{
+  "type": 0,
+  "closingDate": "2021-03-08 06:16:38",
+  "licenses": [
+    "苏B12345"
+  ]
+}
+```
+
+**字段说明**:
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| type| 车牌清理方式。0-截止日期，1-包含指定车牌 | int |
+| closingDate| 截至日期, 当type=0时选填 | datetime |
+| licenses| 指定车牌号数组，当type=1时选填 | array<string> |
+
+**返回内容**： 200 Ok
+
+
 ## 远程开闸
 仅向相机发送开闸指令，不保存通行车辆信息
 
