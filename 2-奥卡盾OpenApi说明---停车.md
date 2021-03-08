@@ -279,6 +279,8 @@
 
 **Header**:  Authorization: Bearer {token}
 
+**返回内容**： 200 Ok
+
 **Body**:
 ```json
 {
@@ -294,8 +296,6 @@
    }]
 }
 ```
-
-**返回内容**： 200 Ok
 
 **字段说明**： 
 
@@ -360,6 +360,37 @@
   }]
 }
 ```
+
+## 查询当前停车数量
+
+**url**: Get v1/parkingCount
+
+**Header**:  Authorization: Bearer {token}
+
+**返回内容**： 200 Ok
+
+**Body**:
+```json
+{
+  "total": 0,
+  "interimTotal": 0,
+  "fixedTotal": 0,
+  "parkedCount": 0,
+  "fixedParkedCount": 0,
+  "interimParkedCount": 0
+}
+```
+
+**字段说明**： 
+
+| 名称 | 描述 | 类型 |
+| ----------- | ----------- | ----------|
+| total| 总车位数 | int |
+| interimTotal | 临时车位数 | int |
+| fixedTotal | 固定车位数 | int |
+| parkedCount | 总停车数量 | int |
+| fixedParkedCount | 固定车停车数量 | int |
+| interimParkedCount | 临时车停车数量 | int |
 
 ## 远程开闸
 仅向相机发送开闸指令，不保存通行车辆信息
