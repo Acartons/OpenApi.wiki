@@ -303,8 +303,8 @@
 | ----------- | ----------- | ----------|
 | id | 车场id | int |
 | name | 车场名称 | string |
-| parkAreas | 停车区域列表 | string |
-| lanes | 车道列表 | string |
+| parkAreas | 停车区域列表 | object[] |
+| lanes | 车道列表 | object[] |
 
 
 ## 出入记录查询
